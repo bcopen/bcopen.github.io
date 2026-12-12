@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bcopen · AI & Web3 Developer</title>
+<meta name="description" content="bcopen - AI & Web3 开发者。开源项目与作品集。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --bg-soft: #101625;
+    --card: rgba(255,255,255,.04);
+    --border: rgba(255,255,255,.08);
+    --text: #e8ecf4;
+    --muted: #8b94a7;
+    --accent: #4f8cff;
+    --accent2: #a855f7;
+    --green: #34d399;
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(79,140,255,.35); }
+
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .35;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .blob-1 { width: 480px; height: 480px; background: #1e40af; top: -160px; left: -120px; }
+  .blob-2 { width: 420px; height: 420px; background: #6d28d9; top: 30%; right: -180px; animation-delay: -6s; }
+  .blob-3 { width: 380px; height: 380px; background: #0e7490; bottom: -160px; left: 30%; animation-delay: -12s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(40px, 30px) scale(1.08); }
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: rgba(10,14,23,.65);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 700; font-size: 1.05rem; letter-spacing: .5px; }
+  .logo span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .92rem; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+
+  /* Hero */
+  header { padding: 96px 0 72px; }
+  .hero { display: flex; align-items: center; gap: 48px; }
+  .avatar-ring {
+    flex-shrink: 0;
+    width: 148px; height: 148px;
+    padding: 4px;
+    border-radius: 50%;
+    background: conic-gradient(from 180deg, var(--accent), var(--accent2), var(--green), var(--accent));
+    animation: spin 8s linear infinite;
+  }
+  .avatar-ring img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--bg);
+    display: block;
+    animation: spin 8s linear infinite reverse;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -1px; }
+  .hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent2) 60%, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.tag { color: var(--muted); font-size: 1.06rem; margin-top: 12px; max-width: 520px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chip {
+    font-size: .8rem; padding: 5px 13px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--muted);
+  }
+  .chip.hot { border-color: rgba(79,140,255,.4); color: #9dbdff; background: rgba(79,140,255,.08); }
+  .cta { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 12px;
+    font-size: .95rem; font-weight: 600; text-decoration: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #7c5cff);
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(79,140,255,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(79,140,255,.5); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
+
+  @media (max-width: 640px) {
+    .hero { flex-direction: column; text-align: center; gap: 28px; }
+    .chips, .cta { justify-content: center; }
+    header { padding: 64px 0 48px; }
+  }
+
+  /* Sections */
+  section { padding: 44px 0; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
+  .sec-head h2 { font-size: 1.5rem; letter-spacing: -.5px; }
+  .sec-head h2::before { content: "// "; color: var(--accent); font-family: ui-monospace, monospace; font-size: 1.1rem; }
+  .sec-head a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+  .sec-head a:hover { color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: transform .25s, border-color .25s, background .25s;
+    overflow: hidden;
+  }
+  .card::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(79,140,255,.1), transparent 40%);
+    opacity: 0; transition: opacity .3s;
+    pointer-events: none;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(79,140,255,.45); }
+  .card:hover::after { opacity: 1; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; }
+  .card .folder { color: var(--accent); }
+  .card .star { color: var(--muted); font-size: .8rem; display: flex; align-items: center; gap: 4px; }
+  .card h3 { font-size: 1.02rem; font-weight: 650; }
+  .card p { color: var(--muted); font-size: .88rem; flex: 1; }
+  .card .lang { display: flex; align-items: center; gap: 7px; font-size: .8rem; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .dot.ts { background: #3178c6; } .dot.py { background: #3572a5; } .dot.html { background: #e34c26; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(255,255,255,.05);
+    padding: 36px 0 48px;
+    margin-top: 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,.2); }
+  footer a:hover { color: var(--text); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <nav>
+    <div class="wrap">
+      <div class="logo">bc<span>open</span></div>
+      <ul>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="https://github.com/bcopen" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap hero">
+      <div class="avatar-ring">
+        <img src="https://avatars.githubusercontent.com/u/16407912?v=4" alt="bcopen avatar">
+      </div>
+      <div>
+        <h1>你好，我是 <span class="grad">bcopen</span></h1>
+        <p class="tag">AI &amp; Web3 开发者 · 构建智能、开放、去中心化的工具与产品。</p>
+        <div class="chips">
+          <span class="chip hot">AI Agent</span>
+          <span class="chip hot">Web3</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Python</span>
+          <span class="chip">Security</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/bcopen" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub 主页
+          </a>
+          <a class="btn btn-ghost" href="#projects">查看项目 ↓</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="projects">
+      <div class="sec-head reveal">
+        <h2>精选项目</h2>
+        <a href="https://github.com/bcopen?tab=repositories" target="_blank" rel="noopener">全部仓库 →</a>
+      </div>
+      <div class="grid">
+        <a class="card reveal" href="https://github.com/bcopen/NexusAI-Web3" target="_blank" rel="noopener">
+          <div class="top"><svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span class="star">⭐ 0</span></div>
+          <h3>NexusAI-Web3</h3>
+          <p>NexusAI × Web3 —— 连接 AI 能力与去中心化网络的探索性项目。</p>
+          <div class="lang"><span class="dot ts"></span>TypeScript</div>
+        </a>
+        <a class="card reveal" href="https://github.com/bcopen/AIWeb3Open" target="_blank" rel="noopener">
+          <div class="top"><svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span class="star">⭐ 0</span></div>
+          <h3>AIWeb3Open</h3>
+          <p>个人的 AI 与 Web3 官方介绍站点。</p>
+          <div class="lang"><span class="dot html"></span>HTML</div>
+        </a>
+        <a class="card reveal" href="https://github.com/bcopen/AICryptoBot" target="_blank" rel="noopener">
+          <div class="top"><svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span class="star">⭐ 0</span></div>
+          <h3>AICryptoBot</h3>
+          <p>链上数据监控机器人，实时追踪加密市场动态。</p>
+          <div class="lang"><span class="dot ts"></span>TypeScript</div>
+        </a>
+        <a class="card reveal" href="https://github.com/bcopen/web3-ai-news" target="_blank" rel="noopener">
+          <div class="top"><svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span class="star">⭐ 0</span></div>
+          <h3>web3-ai-news</h3>
+          <p>聚合 Web3 与 AI 领域资讯的新闻工具。</p>
+          <div class="lang"><span class="dot ts"></span>TypeScript</div>
+        </a>
+        <a class="card reveal" href="https://github.com/bcopen/AI-Security" target="_blank" rel="noopener">
+          <div class="top"><svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span class="star">⭐ 0</span></div>
+          <h3>AI-Security</h3>
+          <p>AI 安全测试与研究的实践项目。</p>
+          <div class="lang"><span class="dot py"></span>Python</div>
+        </a>
+        <a class="card reveal" href="https://github.com/bcopen/xhs-toolkit" target="_blank" rel="noopener">
+          <div class="top"><svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg><span class="star">⭐ 1</span></div>
+          <h3>xhs-toolkit</h3>
+          <p>🌺 小红书 MCP 工具包 —— 支持与 AI 客户端集成的智能内容创作与发布工具。</p>
+          <div class="lang"><span class="dot"></span>Toolkit</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> bcopen · Built with ❤️ · Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
+    </div>
+  </footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+</script>
+</body>
+</html>
